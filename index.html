@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Doable – A Simple To-Do List</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="home">
+
+<header><div class="w top">
+  <a class="brand" href="#home" aria-label="Doable home">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#ff7aa8"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#lg)"/><path d="M17 33l10 10 20-23" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="logo">do<b>able</b></span>
+  </a>
+  <nav class="links" id="nav">
+    <a href="#home" data-p="home">Home</a><a href="#tasks" data-p="tasks">My Tasks <span class="cnt" id="navCnt" hidden></span></a><a href="#about" data-p="about">About</a><a href="#contact" data-p="contact">Contact</a>
+  </nav>
+  <button class="burger" id="bg" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</div></header>
+
+<main>
+<!-- HOME -->
+<div class="page" id="p-home">
+  <section class="hero"><div class="in w">
+    <span class="pill">✨ CALM · SIMPLE · DONE</span>
+    <h1>Get things <em>done</em>, one task at a time</h1>
+    <p>Capture tasks in seconds, set due dates and priorities, and see your progress grow. No sign-up needed.</p>
+    <a class="btn" href="#tasks">Open my tasks →</a><a class="btn ghost" href="#about">Learn more</a>
+  </div></section>
+  <div class="w">
+    <div class="today">
+      <div><span>📅</span><b id="hToday">0</b><small>Due today</small></div>
+      <div><span>✅</span><b id="hDone">0</b><small>Done today</small></div>
+      <div><span>⏰</span><b id="hOver">0</b><small>Overdue</small></div>
+      <div><span>📝</span><b id="hActive">0</b><small>Open tasks</small></div>
+    </div>
+    <div class="two-col">
+      <div class="card2"><div class="hrow"><h3>Up next</h3><a href="#tasks" class="link">See all →</a></div><div id="hNext"></div></div>
+      <div class="card2"><h3>🎬 Good movie options for tonight</h3><p class="sub" style="margin-top:0">Tap to add one to your Movies list.</p><div class="picks" id="picks"></div></div>
+    </div>
+    <h2 class="sec">Why you’ll like it</h2>
+    <div class="feat">
+      <div><img src="https://images.unsplash.com/photo-1506784365847-bbad939e9335?auto=format&fit=crop&w=700&h=470&q=70" alt="Planner and calendar" loading="lazy" data-e="📅"><h3>📅 Plan your day</h3><p>Due dates with Today, Upcoming and Overdue views.</p></div>
+      <div><img src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=700&h=470&q=70" alt="Notebook and pen" loading="lazy" data-e="🗂️"><h3>🗂️ Stay organised</h3><p>Lists for work, shopping, study, health and movies.</p></div>
+      <div><img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=700&h=470&q=70" alt="Cinema seats" loading="lazy" data-e="🍿"><h3>🍿 Plan the fun too</h3><p>Keep a watch list for your next movie night.</p></div>
+    </div>
+    <section class="promo"><img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=900&h=600&q=70" alt="Tidy desk with a planner" loading="lazy" data-e="🌿"><div><span class="tag">FEEL LIGHTER</span><h2>A clear list, a clear mind</h2><p>Write it down, tick it off and enjoy the little win every time.</p><a class="btn" href="#tasks">Add my first task</a></div></section>
+  </div>
+</div>
+
+<!-- TASKS -->
+<div class="page" id="p-tasks"><div class="w">
+  <div class="phead" style="background-image:url('https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=1400&q=70')"><h1>My Tasks</h1></div>
+  <div class="prog card2"><div class="ph"><b id="pTxt">0 of 0 done</b><span id="pPct">0%</span></div><div class="bar"><i id="pBar"></i></div></div>
+  <form class="card2 add" id="tf" autocomplete="off">
+    <input class="f" id="tInput" maxlength="120" placeholder="Add a task, e.g. Call the bank" aria-label="New task">
+    <div class="row"><input class="f" type="date" id="tDue" aria-label="Due date"><select class="f" id="tPri" aria-label="Priority"><option value="1">Low</option><option value="2" selected>Medium</option><option value="3">High</option></select><select class="f" id="tList" aria-label="List"></select><button class="btn" type="submit">Add</button></div>
+    <p class="err" id="tErr"></p>
+    <div class="ideas" id="ideas"></div>
+  </form>
+  <div class="views" id="views"></div>
+  <div class="tools"><input class="f" id="q" type="search" placeholder="Search tasks…" aria-label="Search tasks"><select class="f" id="sort" aria-label="Sort"><option value="due">Sort: due date</option><option value="pri">Sort: priority</option><option value="new">Sort: newest</option></select></div>
+  <div class="chips" id="lists"></div>
+  <div id="tl"></div>
+  <div style="text-align:center;margin:12px 0"><button class="btn out sm" id="clr" hidden>🧹 Clear completed</button></div>
+</div></div>
+
+<!-- ABOUT -->
+<div class="page" id="p-about"><div class="w">
+  <div class="phead" style="background-image:url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=70')"><h1>About Doable</h1></div>
+  <div class="two"><div><h2>Less clutter, more done</h2><p>Doable is a small, friendly to-do list. It does the basics really well: quick capture, due dates, priorities and lists.</p><p>Your tasks stay in your browser, so it’s private and fast. No account needed.</p><a class="btn" href="#tasks">Start now</a></div>
+  <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&h=675&q=70" alt="Working on a laptop" loading="lazy" data-e="💻"></div>
+  <h2 class="sec">Tips for a good day</h2>
+  <div class="trio"><div><img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=600&h=420&q=70" alt="Seedling" loading="lazy" data-e="🌱"><h3>Start small</h3><p>Pick one to three tasks that really matter today.</p></div><div><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=600&h=420&q=70" alt="Morning workout" loading="lazy" data-e="🏃"><h3>Do the hard one first</h3><p>Tackle your High-priority task while your energy is fresh.</p></div><div><img src="https://images.unsplash.com/photo-1585647347483-22b66260dfff?auto=format&fit=crop&w=600&h=420&q=70" alt="Movie night snacks" loading="lazy" data-e="🍿"><h3>Reward yourself</h3><p>Finish the list, then enjoy that movie night.</p></div></div>
+</div></div>
+
+<!-- CONTACT -->
+<div class="page" id="p-contact"><div class="w">
+  <div class="phead" style="background-image:url('https://images.unsplash.com/photo-1534536281715-e28d76689b4d?auto=format&fit=crop&w=1400&q=70')"><h1>Contact us</h1></div>
+  <div class="cgrid"><img class="cimg" src="https://images.unsplash.com/photo-1556745757-8d76bdb6984b?auto=format&fit=crop&w=900&h=675&q=70" alt="Friendly support" loading="lazy" data-e="💬">
+    <div class="card2"><h3>Say hello</h3><input class="f" id="cn" placeholder="Your name"><textarea class="f" id="ct" rows="4" placeholder="How can we help?"></textarea><button class="btn" id="cs">Send email</button><p class="sub">Or write to <a href="mailto:hello@doable.example">hello@doable.example</a></p></div></div>
+</div></div>
+</main>
+
+<footer><div class="w">
+  <div class="fg">
+    <div><a class="brand" href="#home"><span class="logo">do<b>able</b></span></a><p>Get things done, one task at a time.</p></div>
+    <div><h4>App</h4><a href="#tasks">My tasks</a><a href="#home">Overview</a></div>
+    <div><h4>Company</h4><a href="#about">About</a><a href="#contact">Contact</a></div>
+    <div><h4>Get in touch</h4><a href="mailto:hello@doable.example">hello@doable.example</a></div>
+  </div>
+  <div class="copy">© <span id="yr"></span> Doable. Your tasks stay in your browser. Film titles are suggestions and belong to their owners.</div>
+</div></footer>
+
+<div class="modal" id="em" hidden><form class="mbox" id="ef" autocomplete="off"><h2>Edit task</h2>
+  <label>Task<input class="f" id="eT" maxlength="120"></label>
+  <div class="two-f"><label>Due date<input class="f" type="date" id="eD"></label><label>Priority<select class="f" id="eP"><option value="1">Low</option><option value="2">Medium</option><option value="3">High</option></select></label></div>
+  <label>List<select class="f" id="eL"></select></label>
+  <p class="err" id="eErr"></p>
+  <div class="mact"><button class="btn" type="submit">Save</button><button class="btn out" type="button" id="eCancel">Cancel</button><button class="btn out del" type="button" id="eDel">Delete</button></div></form></div>
+<div class="toast" id="toast" hidden><span id="tMsg"></span><button id="tUndo" hidden>Undo</button></div>
+<script src="script.js"></script>
+</body>
+</html>
